@@ -1,0 +1,57 @@
+{
+  "entity": {
+    "sensor": {
+      "outstanding_receivables": {
+        "default": "mdi:cash-plus"
+      },
+      "overdue_receivables": {
+        "default": "mdi:cash-clock"
+      },
+      "unpaid_invoices_count": {
+        "default": "mdi:file-document-outline"
+      },
+      "overdue_invoices_count": {
+        "default": "mdi:file-document-alert-outline"
+      },
+      "draft_invoices_count": {
+        "default": "mdi:file-document-edit-outline"
+      },
+      "outstanding_payables": {
+        "default": "mdi:cash-minus"
+      },
+      "overdue_payables": {
+        "default": "mdi:alert-octagon-outline"
+      },
+      "open_bills_count": {
+        "default": "mdi:receipt-text-outline"
+      },
+      "overdue_bills_count": {
+        "default": "mdi:receipt-text-clock-outline"
+      },
+      "total_cash_balance": {
+        "default": "mdi:bank"
+      },
+      "uncategorized_transactions_count": {
+        "default": "mdi:bank-transfer-in"
+      },
+      "expenses_this_month": {
+        "default": "mdi:credit-card-minus-outline"
+      },
+      "unbilled_expenses": {
+        "default": "mdi:credit-card-clock-outline"
+      },
+      "active_customers_count": {
+        "default": "mdi:account-group-outline"
+      },
+      "active_vendors_count": {
+        "default": "mdi:domain"
+      },
+      "bank_account_balance": {
+        "default": "mdi:bank-outline"
+      },
+      "bank_account_uncategorized_transactions": {
+        "default": "mdi:tray-alert"
+      }
+    }
+  }
+}

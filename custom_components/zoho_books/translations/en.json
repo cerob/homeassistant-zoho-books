@@ -1,0 +1,177 @@
+{
+  "application_credentials": {
+    "description": "Register a Server-based Application in the [Zoho API Console]({console_url}) with Authorized Redirect URI `{redirect_url}`, then enter its Client ID and Client Secret here."
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Zoho Books",
+        "description": "Choose how Home Assistant should authenticate with your Zoho Books account.",
+        "menu_options": {
+          "self_client": "Zoho Self-Client (Client ID, Secret, and Grant Code or Refresh Token)",
+          "oauth2_region": "Browser Login (Home Assistant Application Credentials)"
+        }
+      },
+      "oauth2_region": {
+        "title": "Select Zoho Data Center",
+        "description": "Pick the Zoho region where your organization is hosted before signing in via [Zoho API Console]({console_url}) credentials.",
+        "data": {
+          "region": "Zoho data center"
+        }
+      },
+      "pick_implementation": {
+        "title": "Pick Authentication Credential",
+        "data": {
+          "implementation": "Application credential"
+        }
+      },
+      "self_client": {
+        "title": "Zoho Self-Client Credentials",
+        "description": "Create a Self Client in the [Zoho API Console]({console_url}) and generate a grant code with scopes `{scopes}`, or provide an existing refresh token.",
+        "data": {
+          "region": "Zoho data center",
+          "client_id": "Client ID",
+          "client_secret": "Client Secret",
+          "credential_kind": "Token type",
+          "credential_value": "Grant code or refresh token"
+        },
+        "data_description": {
+          "credential_value": "A grant code from Zoho API Console expires after a few minutes and is exchanged once for a permanent refresh token."
+        }
+      },
+      "organization": {
+        "title": "Select Organization",
+        "description": "Multiple Zoho Books organizations were found on this account. Choose the organization to add.",
+        "data": {
+          "organization_id": "Organization"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate {name}",
+        "description": "Your Zoho Books session for {name} expired or was revoked. Continue to sign in again."
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to Zoho Books. Check your network connection and selected data center.",
+      "invalid_auth": "Zoho rejected these credentials. Verify the region, Client ID, Client Secret, and token.",
+      "rate_limited": "Zoho API rate limit reached. Wait a minute and try again."
+    },
+    "abort": {
+      "already_configured": "This Zoho Books organization is already configured.",
+      "authorize_url_timeout": "Timed out generating the Zoho authorization URL.",
+      "cannot_connect": "Failed to connect to Zoho Books.",
+      "invalid_auth": "Authentication with Zoho Books failed.",
+      "missing_configuration": "Application credentials are not configured for Zoho Books.",
+      "missing_credentials": "Add Zoho Books Client ID and Secret under Application Credentials first, or use Zoho Self-Client mode.",
+      "missing_settings_scope": "The token is missing `ZohoBooks.settings.READ`, which is required to list your organizations.",
+      "no_organizations": "No Zoho Books organizations were found on this Zoho account.",
+      "no_url_available": "No external callback URL is configured in Home Assistant. See {docs_url} or use Zoho Self-Client mode.",
+      "oauth_error": "Received invalid OAuth 2.0 token data from Zoho.",
+      "oauth_failed": "Error while obtaining OAuth 2.0 access token from Zoho.",
+      "oauth_timeout": "Timed out resolving OAuth 2.0 token with Zoho.",
+      "oauth_unauthorized": "Zoho rejected the OAuth 2.0 authorization request.",
+      "rate_limited": "Zoho API rate limit exceeded. Wait a minute and try again.",
+      "reauth_successful": "Reauthentication was successful.",
+      "user_rejected_authorize": "Account linking was cancelled: {error}",
+      "wrong_account": "The authenticated Zoho account does not have access to the configured organization."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Zoho Books Options",
+        "description": "Adjust how often Zoho Books is polled and which modules are queried. Zoho's Free plan allows 1,000 API calls per day.",
+        "data": {
+          "scan_interval_minutes": "Polling interval",
+          "enabled_modules": "Enabled Zoho Books modules"
+        }
+      }
+    },
+    "error": {
+      "no_modules_selected": "Select at least one module to poll."
+    }
+  },
+  "selector": {
+    "credential_kind": {
+      "options": {
+        "grant_code": "One-time grant code (Generate Code tab)",
+        "refresh_token": "Existing refresh token"
+      }
+    },
+    "enabled_modules": {
+      "options": {
+        "invoices": "Invoices (receivables, overdue, drafts)",
+        "bills": "Bills (payables, overdue vendor bills)",
+        "banking": "Banking (cash total and per-account balances)",
+        "expenses": "Expenses (month-to-date and unbilled)",
+        "contacts": "Contacts (active customer and vendor counts)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "outstanding_receivables": {
+        "name": "Outstanding receivables"
+      },
+      "overdue_receivables": {
+        "name": "Overdue receivables"
+      },
+      "unpaid_invoices_count": {
+        "name": "Unpaid invoices"
+      },
+      "overdue_invoices_count": {
+        "name": "Overdue invoices"
+      },
+      "draft_invoices_count": {
+        "name": "Draft invoices"
+      },
+      "outstanding_payables": {
+        "name": "Outstanding payables"
+      },
+      "overdue_payables": {
+        "name": "Overdue payables"
+      },
+      "open_bills_count": {
+        "name": "Open bills"
+      },
+      "overdue_bills_count": {
+        "name": "Overdue bills"
+      },
+      "total_cash_balance": {
+        "name": "Total cash balance"
+      },
+      "uncategorized_transactions_count": {
+        "name": "Uncategorized transactions"
+      },
+      "expenses_this_month": {
+        "name": "Expenses this month"
+      },
+      "unbilled_expenses": {
+        "name": "Unbilled expenses"
+      },
+      "active_customers_count": {
+        "name": "Active customers"
+      },
+      "active_vendors_count": {
+        "name": "Active vendors"
+      },
+      "bank_account_balance": {
+        "name": "Balance"
+      },
+      "bank_account_uncategorized_transactions": {
+        "name": "Uncategorized transactions"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Authentication with Zoho Books failed. Reauthenticate the integration."
+    },
+    "rate_limited": {
+      "message": "Zoho Books API rate limit reached. Polling will resume on the next interval."
+    },
+    "communication_error": {
+      "message": "Error communicating with Zoho Books: {error}"
+    }
+  }
+}

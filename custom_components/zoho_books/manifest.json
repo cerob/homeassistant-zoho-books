@@ -1,0 +1,15 @@
+{
+  "domain": "zoho_books",
+  "name": "Zoho Books",
+  "categories": ["finance", "productivity_information"],
+  "codeowners": ["@cerob"],
+  "config_flow": true,
+  "connectivity": ["cloud"],
+  "dependencies": ["application_credentials"],
+  "documentation": "https://github.com/cerob/homeassistant-zoho-books",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/cerob/homeassistant-zoho-books/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
