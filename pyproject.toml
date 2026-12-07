@@ -1,6 +1,6 @@
 [project]
 name = "homeassistant-zoho-books"
-version = "0.1.0"
+version = "0.1.1"
 description = "Zoho Books integration for Home Assistant"
 readme = "README.md"
 license = { text = "MIT" }
